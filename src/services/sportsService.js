@@ -16,3 +16,30 @@ export function createLoan(loan, token) {
     token,
   });
 }
+
+export function createItem(item, token) {
+  return apiRequest("/api/sports/items", {
+    method: "POST",
+    body: JSON.stringify(item),
+    token,
+  });
+}
+
+export function updateItem(itemId, item, token) {
+  return apiRequest(`/api/sports/items/${encodeURIComponent(itemId)}`, {
+    method: "PATCH",
+    body: JSON.stringify(item),
+    token,
+  });
+}
+
+export function returnLoan(loanId, details, token) {
+  return apiRequest(
+    `/api/sports/loans/${encodeURIComponent(loanId)}/return`,
+    {
+      method: "PATCH",
+      body: JSON.stringify(details),
+      token,
+    },
+  );
+}
