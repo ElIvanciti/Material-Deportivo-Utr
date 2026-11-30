@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Material Deportivo",
+    "slug": "material-deportivo-movil",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.utr.deportivo"
+    },
+    "ios": {
+      "bundleIdentifier": "com.utr.deportivo"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}
