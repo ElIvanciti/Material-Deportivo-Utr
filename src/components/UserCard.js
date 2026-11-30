@@ -1,13 +1,24 @@
 import { StyleSheet, Text, View } from "react-native";
 
 export default function UserCard({ user }) {
+  const name = user.nombre || user.name || "Usuario";
+  const role = user.rol || user.role || "ROL DESCONOCIDO";
+  const status =
+    typeof user.activo === "boolean"
+      ? user.activo
+        ? "Activo"
+        : "Inactivo"
+      : "Estatus desconocido";
+
   return (
     <View style={styles.card}>
       <View>
-        <Text style={styles.name}>{user.name}</Text>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.email}>Matrícula: {user.matricula || "No disponible"}</Text>
         <Text style={styles.email}>{user.email}</Text>
+        <Text style={styles.email}>Estatus: {status}</Text>
       </View>
-      <Text style={styles.role}>{user.role}</Text>
+      <Text style={styles.role}>{role}</Text>
     </View>
   );
 }

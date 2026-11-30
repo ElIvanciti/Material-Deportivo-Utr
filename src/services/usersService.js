@@ -7,7 +7,7 @@ export function getUsers(token) {
 export function updateUserRole(userId, role, token) {
   return apiRequest(`/api/users/${encodeURIComponent(userId)}/role`, {
     method: "PATCH",
-    body: JSON.stringify({ role }),
+    body: JSON.stringify({ rol: role }),
     token,
   });
 }
