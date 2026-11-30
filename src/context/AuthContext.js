@@ -1,7 +1,12 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Alert } from "react-native";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { login as loginRequest } from "../services/authService";
-import { setUnauthorizedHandler } from "../services/apiClient";
+import {
+  setForbiddenHandler,
+  setUnauthorizedHandler,
+} from "../services/apiClient";
+import { USER_ROLES } from "../utils/constants";
 
 const TOKEN_KEY = "auth_token";
 const ROLE_KEY = "auth_role";
@@ -34,27 +39,36 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await AsyncStorage.multiRemove([TOKEN_KEY, ROLE_KEY]);
     setToken(null);
     setRole(null);
+    await AsyncStorage.multiRemove([TOKEN_KEY, ROLE_KEY]);
+  }, []);
+
+  const showForbiddenAlert = useCallback((message) => {
+    Alert.alert("Acceso restringido", message);
   }, []);
 
   useEffect(() => {
     setUnauthorizedHandler(logout);
-    return () => setUnauthorizedHandler(null);
-  }, [logout]);
+    setForbiddenHandler(showForbiddenAlert);
+    return () => {
+      setUnauthorizedHandler(null);
+      setForbiddenHandler(null);
+    };
+  }, [logout, showForbiddenAlert]);
 
   const login = useCallback(async (credentials) => {
     const session = await loginRequest(credentials);
-    if (!session.token || !session.role) {
+    const role = session.user?.role || session.role;
+    if (!session.token || !USER_ROLES.includes(role)) {
       throw new Error("La respuesta de autenticación no contiene token y rol.");
     }
     await AsyncStorage.multiSet([
       [TOKEN_KEY, session.token],
-      [ROLE_KEY, session.role],
+      [ROLE_KEY, role],
     ]);
     setToken(session.token);
-    setRole(session.role);
+    setRole(role);
   }, []);
 
   const value = useMemo(
