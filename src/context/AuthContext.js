@@ -59,7 +59,7 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (credentials) => {
     const session = await loginRequest(credentials);
-    const role = session.user?.role || session.role;
+    const role = session.user?.rol ?? session.user?.role ?? session.role;
     if (!session.token || !USER_ROLES.includes(role)) {
       throw new Error("La respuesta de autenticación no contiene token y rol.");
     }
