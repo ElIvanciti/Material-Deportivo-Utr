@@ -1,12 +1,20 @@
 import { StyleSheet, Text, View } from "react-native";
 
 export default function LoanCard({ loan }) {
+  const itemName = loan.item || loan.itemName || "Artículo";
+  const quantity = loan.cantidad ?? loan.quantity;
+  const activity = loan.canchaOActividad || loan.court || "No especificada";
+  const status = loan.estatus || loan.status || "ESTATUS DESCONOCIDO";
+
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>{loan.itemName}</Text>
-      <Text style={styles.detail}>Cantidad: {loan.quantity}</Text>
-      <Text style={styles.detail}>Cancha: {loan.court}</Text>
-      <Text style={styles.status}>{loan.status}</Text>
+      <Text style={styles.title}>{itemName}</Text>
+      <Text style={styles.detail}>Cantidad: {quantity}</Text>
+      <Text style={styles.detail}>Cancha o actividad: {activity}</Text>
+      {loan.horaSalida ? (
+        <Text style={styles.detail}>Hora de salida: {loan.horaSalida}</Text>
+      ) : null}
+      <Text style={styles.status}>{status}</Text>
     </View>
   );
 }

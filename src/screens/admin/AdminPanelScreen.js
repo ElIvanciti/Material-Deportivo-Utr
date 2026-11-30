@@ -1,12 +1,31 @@
 import { useState } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import { useAuth } from "../../context/AuthContext";
+import ItemManagementSection from "../../components/admin/ItemManagementSection";
+import LoanReturnSection from "../../components/admin/LoanReturnSection";
+import UserManagementSection from "../../components/admin/UserManagementSection";
 
-const sections = ["Material", "Recepción", "Usuarios"];
+const sections = [
+  { id: "items", label: "Material" },
+  { id: "returns", label: "Recepción" },
+  { id: "users", label: "Usuarios" },
+];
 
 export default function AdminPanelScreen() {
-  const { logout } = useAuth();
-  const [section, setSection] = useState(sections[0]);
+  const { logout, role, token } = useAuth();
+  const [section, setSection] = useState("items");
+
+  if (role !== "ADMIN") {
+    return (
+      <View style={styles.restricted}>
+        <Text style={styles.title}>Acceso restringido</Text>
+        <Text style={styles.message}>
+          Esta sección solo está disponible para cuentas con rol ADMIN.
+        </Text>
+        <Button onPress={logout} title="Cerrar sesión" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -15,31 +34,44 @@ export default function AdminPanelScreen() {
         <Button onPress={logout} title="Salir" />
       </View>
       <View style={styles.tabs}>
-        {sections.map((name) => (
+        {sections.map((entry) => (
           <Button
-            key={name}
-            onPress={() => setSection(name)}
-            title={name}
+            key={entry.id}
+            onPress={() => setSection(entry.id)}
+            title={entry.label}
           />
         ))}
       </View>
-      <Text style={styles.message}>
-        Sección «{section}»: conecta esta vista con los servicios de
-        administración.
-      </Text>
+      {section === "items" ? <ItemManagementSection token={token} /> : null}
+      {section === "returns" ? <LoanReturnSection token={token} /> : null}
+      {section === "users" ? <UserManagementSection token={token} /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { backgroundColor: "#f3f6f8", flex: 1, padding: 16 },
+  restricted: {
+    alignItems: "center",
+    backgroundColor: "#f3f6f8",
+    flex: 1,
+    justifyContent: "center",
+    padding: 24,
+  },
   header: {
     alignItems: "center",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 20,
+    marginBottom: 16,
   },
   title: { color: "#17212b", fontSize: 19, fontWeight: "700" },
-  tabs: { flexDirection: "row", justifyContent: "space-between" },
-  message: { color: "#657381", lineHeight: 22, marginTop: 24 },
+  tabs: {
+    backgroundColor: "#fff",
+    borderRadius: 10,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginBottom: 16,
+    paddingVertical: 6,
+  },
+  message: { color: "#657381", lineHeight: 22, marginBottom: 18, marginTop: 10 },
 });
