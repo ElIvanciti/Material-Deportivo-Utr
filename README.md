@@ -1,4 +1,4 @@
-# Material Deportivo Móvil
+# Material-Deportivo-Utr - Aplicación móvil
 
 Aplicación móvil de préstamo de material deportivo creada con React Native y
 Expo. Incluye una estructura inicial para autenticación, inventario, préstamos
