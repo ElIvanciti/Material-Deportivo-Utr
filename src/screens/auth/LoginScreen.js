@@ -13,7 +13,9 @@ export default function LoginScreen({ navigation }) {
     try {
       await login({ email, password });
     } catch (error) {
-      Alert.alert("No se pudo iniciar sesión", error.message);
+      if (error.status !== 403) {
+        Alert.alert("No se pudo iniciar sesión", error.message);
+      }
     } finally {
       setSubmitting(false);
     }

@@ -15,7 +15,9 @@ export default function RegisterScreen({ navigation }) {
       Alert.alert("Cuenta creada", "Ya puedes iniciar sesión.");
       navigation.navigate("Login");
     } catch (error) {
-      Alert.alert("No se pudo crear la cuenta", error.message);
+      if (error.status !== 403) {
+        Alert.alert("No se pudo crear la cuenta", error.message);
+      }
     } finally {
       setSubmitting(false);
     }
