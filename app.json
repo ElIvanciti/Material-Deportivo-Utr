@@ -6,7 +6,8 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "android": {
-      "package": "com.utr.deportivo"
+      "package": "com.utr.deportivo",
+      "permissions": ["android.permission.INTERNET"]
     },
     "ios": {
       "bundleIdentifier": "com.utr.deportivo"
